@@ -48,7 +48,7 @@ export function FormTextarea<T extends FieldValues>({
           {!hideLabel && label ? (
             <FormLabel className={labelClassName}>
               {label}
-              {required ? <span className="text-red-500">*</span> : null}
+              {required ? <span className="text-foreground">*</span> : null}
             </FormLabel>
           ) : null}
           <FormControl>

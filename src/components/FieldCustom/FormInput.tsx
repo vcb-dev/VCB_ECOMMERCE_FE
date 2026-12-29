@@ -44,7 +44,7 @@ export function FormInput<T extends FieldValues>({
         <FormItem className={className}>
           <FormLabel className={labelClassName}>
             {label}
-            {required ? <span className="text-red-500">*</span> : null}
+            {required ? <span className="text-foreground">*</span> : null}
           </FormLabel>
           <FormControl>
             <Input

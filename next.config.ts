@@ -1,8 +1,15 @@
 import type { NextConfig } from "next"
+import type { RemotePattern } from "next/dist/shared/lib/image-config"
 
 const apiProxyTarget = process.env.API_PROXY_TARGET ?? "http://localhost:3003"
 
-function r2RemotePattern() {
+const unsplashPattern: RemotePattern = {
+  protocol: "https",
+  hostname: "images.unsplash.com",
+  pathname: "/**",
+}
+
+function r2RemotePattern(): RemotePattern[] {
   const raw = process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL?.trim()
   if (!raw) return []
   try {
@@ -13,7 +20,7 @@ function r2RemotePattern() {
       {
         protocol,
         hostname: url.hostname,
-        pathname: "/**" as const,
+        pathname: "/**",
       },
     ]
   } catch {
@@ -25,7 +32,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
-    remotePatterns: r2RemotePattern(),
+    remotePatterns: [...r2RemotePattern(), unsplashPattern],
   },
   async rewrites() {
     return [

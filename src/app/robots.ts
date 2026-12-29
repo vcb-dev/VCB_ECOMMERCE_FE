@@ -15,7 +15,7 @@ const AI_USER_AGENTS = [
 
 export default function robots(): MetadataRoute.Robots {
   const origin = getSiteUrl()
-  const privatePaths = ["/admin", "/login", "/api"]
+  const privatePaths = ["/admin", "/login", "/api", "/preview"]
 
   return {
     rules: [

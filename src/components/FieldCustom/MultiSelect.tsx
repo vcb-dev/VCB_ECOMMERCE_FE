@@ -94,7 +94,7 @@ export function MultiSelect({
                   <span
                     role="button"
                     tabIndex={-1}
-                    className="ml-0.5 rounded-full outline-none hover:text-red-600"
+                    className="ml-0.5 rounded-full outline-none hover:text-foreground"
                     onClick={(e) => {
                       e.stopPropagation()
                       remove(option.value)

@@ -45,7 +45,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <div
-      className={`space-y-4 rounded-md border border-gray-200 bg-white p-6 ${classNameTable}`}
+      className={`space-y-4 rounded-md border border-border bg-card p-6 ${classNameTable}`}
     >
       <div className="flex items-center justify-between">
         {title && (
@@ -89,7 +89,7 @@ export function DataTable<TData, TValue>({
                 </TableRow>
               ))
             ) : (
-              <TableRow className="hover:bg-gray-300">
+              <TableRow className="hover:bg-muted">
                 <TableCell colSpan={columns.length}>
                   <DataTableEmpty />
                 </TableCell>

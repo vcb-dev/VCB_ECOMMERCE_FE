@@ -1,0 +1,1 @@
+export const DISPLAY_FONT_CLASS = "font-[family-name:var(--font-display)]"
