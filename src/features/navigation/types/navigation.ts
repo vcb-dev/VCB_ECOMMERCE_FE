@@ -80,6 +80,13 @@ export interface LuxuryNavSnapshot {
   items: NavTopItem[]
 }
 
+/** Response of GET/PUT /navigation/header. */
+export interface HeaderNav extends LuxuryNavSnapshot {
+  version: number
+}
+/**
+ * Function để giải quyết đường dẫn của menu
+ */
 export function resolveNavHref(link: NavLeafLink): string {
   if (link.target === "category" && link.categorySlug) {
     return urlPaths.category(link.categorySlug)

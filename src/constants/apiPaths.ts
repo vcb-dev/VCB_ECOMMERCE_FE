@@ -15,6 +15,9 @@ const API_PATHS = {
     list: "/articles",
     detail: (slug: string) => `/articles/${slug}`,
   },
+  navigation: {
+    header: "/navigation/header",
+  },
   media: {
     root: "/media",
     upload: "/media",

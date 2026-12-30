@@ -25,7 +25,7 @@ export function StoreUtilityBar({
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2 px-4 py-2 lg:px-10">
         <ul className="flex flex-wrap items-center gap-4">
           {utility.left.map((item, i) => (
-            <li key={item.label} className="flex items-center gap-1.5">
+            <li key={`${item.label}-${i}`} className="flex items-center gap-1.5">
               {i === 0 ? (
                 <Globe className="size-3 opacity-80" aria-hidden />
               ) : (
@@ -49,7 +49,7 @@ export function StoreUtilityBar({
 
         <ul className="flex flex-wrap items-center gap-4">
           {utility.right.map((item, i) => (
-            <li key={item.label} className="flex items-center gap-1.5">
+            <li key={`${item.label}-${i}`} className="flex items-center gap-1.5">
               {i === 0 ? (
                 <ShoppingBag className="size-3 opacity-80" aria-hidden />
               ) : (

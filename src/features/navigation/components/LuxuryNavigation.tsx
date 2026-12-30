@@ -230,11 +230,11 @@ export function LuxuryNavigation({
                     {item.label}
                   </p>
                   <ul className="space-y-2 border-l border-border pl-4">
-                    {item.panel.columns.flatMap((column) => {
+                    {item.panel.columns.flatMap((column, columnIndex) => {
                       if (column.kind === "groups") {
-                        return column.groups.flatMap((group) =>
-                          group.links.map((link) => (
-                            <li key={`${group.heading}-${link.label}`}>
+                        return column.groups.flatMap((group, groupIndex) =>
+                          group.links.map((link, linkIndex) => (
+                            <li key={`${columnIndex}-${groupIndex}-${linkIndex}`}>
                               <NavLeafLinkItem
                                 link={link}
                                 className="text-sm text-muted-foreground"
@@ -244,8 +244,8 @@ export function LuxuryNavigation({
                         )
                       }
                       if (column.kind === "links") {
-                        return column.links.map((link) => (
-                          <li key={link.label}>
+                        return column.links.map((link, linkIndex) => (
+                          <li key={`${columnIndex}-${linkIndex}`}>
                             <NavLeafLinkItem
                               link={link}
                               className="text-sm text-muted-foreground"
@@ -253,16 +253,16 @@ export function LuxuryNavigation({
                           </li>
                         ))
                       }
-                      return column.promos.map((promo) => (
-                        <li key={promo.title}>
+                      return column.promos.map((promo, promoIndex) => (
+                        <li key={`${columnIndex}-${promoIndex}`}>
                           <Link href={promo.href} className="text-sm text-muted-foreground">
                             {promo.title}
                           </Link>
                         </li>
                       ))
                     })}
-                    {item.panel.footerLinks.map((link) => (
-                      <li key={link.label}>
+                    {item.panel.footerLinks.map((link, linkIndex) => (
+                      <li key={`footer-${linkIndex}`}>
                         <Link href={link.href} className="text-sm text-muted-foreground">
                           {link.label}
                         </Link>

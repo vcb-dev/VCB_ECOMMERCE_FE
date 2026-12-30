@@ -1,7 +1,7 @@
 import type { NextConfig } from "next"
 import type { RemotePattern } from "next/dist/shared/lib/image-config"
 
-const apiProxyTarget = process.env.API_PROXY_TARGET ?? "http://localhost:3003"
+const apiProxyTarget = process.env.API_PROXY_TARGET ?? "http://localhost:3004"
 
 const unsplashPattern: RemotePattern = {
   protocol: "https",

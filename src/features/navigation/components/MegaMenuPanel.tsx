@@ -42,17 +42,17 @@ export function MegaMenuPanel({
                     {column.title}
                   </p>
                   <div className="flex flex-wrap gap-x-10 gap-y-6">
-                    {column.groups.map((group) => (
+                    {column.groups.map((group, groupIndex) => (
                       <div
-                        key={group.heading}
+                        key={`${group.heading}-${groupIndex}`}
                         className="min-w-[132px] space-y-2"
                       >
                         <p className="text-sm font-medium text-foreground">
                           {group.heading}
                         </p>
                         <ul className="space-y-1.5">
-                          {group.links.map((link) => (
-                            <li key={link.label}>
+                          {group.links.map((link, linkIndex) => (
+                            <li key={`${link.label}-${linkIndex}`}>
                               <NavLeafLinkItem
                                 link={link}
                                 className="text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline"
@@ -87,8 +87,8 @@ export function MegaMenuPanel({
                     {column.title}
                   </p>
                   <ul className="mt-4 space-y-2">
-                    {column.links.map((link) => (
-                      <li key={link.label}>
+                    {column.links.map((link, linkIndex) => (
+                      <li key={`${link.label}-${linkIndex}`}>
                         <NavLeafLinkItem
                           link={link}
                           className="text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline"
@@ -105,9 +105,9 @@ export function MegaMenuPanel({
                 key={`${panelId}-promos-${index}`}
                 className="flex shrink-0 flex-wrap gap-3 lg:ml-auto lg:max-w-md lg:justify-end"
               >
-                {column.promos.map((promo) => (
+                {column.promos.map((promo, promoIndex) => (
                   <Link
-                    key={promo.title}
+                    key={`${promo.title}-${promoIndex}`}
                     href={promo.href}
                     className="group relative block w-[160px] overflow-hidden bg-muted sm:w-[200px]"
                   >
@@ -133,8 +133,8 @@ export function MegaMenuPanel({
         {panel.footerLinks.length > 0 ? (
           <div className="-mx-6 mt-6 border-t border-border bg-muted px-6 py-4 lg:-mx-10 lg:px-10">
             <ul className="flex flex-wrap gap-x-8 gap-y-2">
-              {panel.footerLinks.map((item) => (
-                <li key={item.label}>
+              {panel.footerLinks.map((item, itemIndex) => (
+                <li key={`${item.label}-${itemIndex}`}>
                   <Link
                     href={item.href}
                     className="text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase transition-colors hover:text-foreground"

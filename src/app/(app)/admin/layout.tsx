@@ -1,3 +1,4 @@
+import { AdminShell } from "@/components/admin/AdminShell"
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute"
 
 export default function AdminLayout({
@@ -5,5 +6,9 @@ export default function AdminLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  return <ProtectedRoute>{children}</ProtectedRoute>
+  return (
+    <ProtectedRoute>
+      <AdminShell>{children}</AdminShell>
+    </ProtectedRoute>
+  )
 }
