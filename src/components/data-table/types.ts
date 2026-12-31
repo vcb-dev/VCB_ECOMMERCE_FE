@@ -26,9 +26,11 @@ export interface DataTableProps<TData, TValue> {
 
   loading?: boolean
 
-  pageIndex?: number
+  /** Rows per page when the table pages `data` itself. Default 10. */
   pageSize?: number
-  pageCount?: number
 
+  /** Server paging: pass all three, with `data` holding only the current page. */
+  pageIndex?: number
+  pageCount?: number
   onPageChange?: (page: number) => void
 }

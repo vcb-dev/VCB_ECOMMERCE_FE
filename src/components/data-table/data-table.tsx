@@ -3,8 +3,10 @@
 import {
   flexRender,
   getCoreRowModel,
+  getPaginationRowModel,
   useReactTable,
 } from "@tanstack/react-table"
+import { useState } from "react"
 
 import {
   Table,
@@ -28,15 +30,29 @@ export function DataTable<TData, TValue>({
   data,
   loading,
   pageIndex = 0,
+  pageSize = 10,
   pageCount = 1,
   onPageChange,
 }: DataTableProps<TData, TValue>) {
+  const [localPage, setLocalPage] = useState(0)
+  const isServerPaged = onPageChange !== undefined
+  const totalPages = isServerPaged
+    ? pageCount
+    : Math.max(1, Math.ceil(data.length / pageSize))
+  // Clamped so deleting the last row of the last page does not leave it empty.
+  const currentPage = isServerPaged
+    ? pageIndex
+    : Math.min(localPage, totalPages - 1)
+
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    manualPagination: true,
-    pageCount,
+    getPaginationRowModel: getPaginationRowModel(),
+    manualPagination: isServerPaged,
+    pageCount: totalPages,
+    state: { pagination: { pageIndex: currentPage, pageSize } },
+    autoResetPageIndex: false,
   })
 
   if (loading) {
@@ -101,11 +117,12 @@ export function DataTable<TData, TValue>({
         </Table>
       </div>
 
-      {onPageChange && (
+      {(isServerPaged || totalPages > 1) && (
         <DataTablePagination
-          pageIndex={pageIndex}
-          pageCount={pageCount}
-          onPageChange={onPageChange}
+          pageIndex={currentPage}
+          pageCount={totalPages}
+          total={isServerPaged ? undefined : data.length}
+          onPageChange={onPageChange ?? setLocalPage}
         />
       )}
     </div>

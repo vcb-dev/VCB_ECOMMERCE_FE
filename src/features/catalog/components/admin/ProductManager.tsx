@@ -210,12 +210,13 @@ export function ProductManager() {
               />
             </div>
           </div>
-          {data ? (
-            <p className="text-sm text-muted-foreground" role="status">
-              Hiện {products.length}/{data.length} sản phẩm
-            </p>
-          ) : null}
-          <DataTable columns={columns} data={products} loading={isPending} />
+          {/* The key sends the table back to page 1 when a filter changes. */}
+          <DataTable
+            key={`${term}|${categorySlug}|${availability}`}
+            columns={columns}
+            data={products}
+            loading={isPending}
+          />
         </>
       )}
 
