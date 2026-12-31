@@ -12,12 +12,18 @@ interface PageSeoInput {
   noIndex?: boolean
 }
 
+/**
+ * absoluteUrl là một hàm để tạo URL tuyệt đối
+ */
 export function absoluteUrl(path: string): string {
   const origin = getSiteUrl().replace(/\/$/, "")
   if (!path || path === "/") return origin
   return `${origin}${path.startsWith("/") ? path : `/${path}`}`
 }
 
+/**
+ * buildPageMetadata là một hàm để tạo metadata cho trang
+ */
 export function buildPageMetadata({
   title,
   description,
@@ -57,6 +63,32 @@ export function buildPageMetadata({
   }
 }
 
+/**
+ * JSON-LD là một định dạng dữ liệu để mô tả các thực thể trên web
+ * Ví dụ: sản phẩm, tổ chức, article, FAQ, ... để tối ưu SEO
+ * JSON-LD được sử dụng để mô tả các thực thể trên web và được sử dụng bởi các công cụ tìm kiếm
+ * Ví dụ: Google, Bing, ... để hiển thị thông tin trang web trong kết quả tìm kiếm
+ * Ví dụ về JSON-LD:
+ * {
+ *   "@context": "https://schema.org",
+ *   "@type": "Product",
+ *   "name": "Sản phẩm",
+ *   "description": "Mô tả sản phẩm",
+ *   "sku": "1234567890",
+ *   "brand": "Brand",
+ * }
+ * Ví dụ về JSON-LD:
+ * {
+ *   "@context": "https://schema.org",
+ *   "@type": "Organization",
+ *   "name": "Tổ chức",
+ *   "url": "https://example.com",
+ *   "email": "contact@example.com",
+ * }
+ */
+/**
+ * JsonLd là một hàm để tạo JSON-LD cho trang
+ */
 export function JsonLd({
   data,
 }: {
@@ -65,11 +97,17 @@ export function JsonLd({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        // Staff-entered text must not be able to close the script tag. để tránh xảy ra lỗi khi hiển thị text
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
     />
   )
 }
 
+/**
+ * organizationJsonLd là một hàm để tạo JSON-LD cho tổ chức
+ */
 export function organizationJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -81,6 +119,9 @@ export function organizationJsonLd(): Record<string, unknown> {
   }
 }
 
+/**
+ * webSiteJsonLd là một hàm để tạo JSON-LD cho trang web
+ */
 export function webSiteJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -96,6 +137,9 @@ export function webSiteJsonLd(): Record<string, unknown> {
   }
 }
 
+/**
+ * breadcrumbJsonLd là một hàm để tạo JSON-LD cho breadcrumb
+ */
 export function breadcrumbJsonLd(
   items: { name: string; path: string }[]
 ): Record<string, unknown> {
@@ -122,7 +166,12 @@ interface ProductJsonLdInput {
   availability: "InStock" | "OutOfStock" | "PreOrder"
 }
 
-export function productJsonLd(input: ProductJsonLdInput): Record<string, unknown> {
+/**
+ * productJsonLd là một hàm để tạo JSON-LD cho sản phẩm
+ */
+export function productJsonLd(
+  input: ProductJsonLdInput
+): Record<string, unknown> {
   const availabilityMap = {
     InStock: "https://schema.org/InStock",
     OutOfStock: "https://schema.org/OutOfStock",
@@ -148,6 +197,9 @@ export function productJsonLd(input: ProductJsonLdInput): Record<string, unknown
   }
 }
 
+/**
+ * faqJsonLd là một hàm để tạo JSON-LD cho faq
+ */
 export function faqJsonLd(
   faqs: { question: string; answer: string }[]
 ): Record<string, unknown> {
@@ -162,6 +214,9 @@ export function faqJsonLd(
   }
 }
 
+/**
+ * articleJsonLd là một hàm để tạo JSON-LD cho article
+ */
 export function articleJsonLd(input: {
   title: string
   description: string
@@ -184,6 +239,9 @@ export function articleJsonLd(input: {
   }
 }
 
+/**
+ * itemListJsonLd là một hàm để tạo JSON-LD cho item list
+ */
 export function itemListJsonLd(
   items: { name: string; path: string }[]
 ): Record<string, unknown> {

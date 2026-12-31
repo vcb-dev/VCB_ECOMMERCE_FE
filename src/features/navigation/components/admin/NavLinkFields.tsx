@@ -5,8 +5,8 @@ import { useFieldArray, useFormContext, useWatch } from "react-hook-form"
 import { FormInput } from "@/components/FieldCustom/FormInput"
 import { FormSelect } from "@/components/FieldCustom/FormSelect"
 import { Button } from "@/components/ui/button"
+import { categoriesQueryOptions } from "@/features/catalog/queries/category-query"
 import { RowActions } from "@/features/navigation/components/admin/RowActions"
-import { navCategoriesQueryOptions } from "@/features/navigation/queries/navigation-query"
 import {
   emptyLeaf,
   emptyTextLink,
@@ -38,7 +38,7 @@ interface NavTargetFieldsProps {
 export function NavTargetFields({ name }: NavTargetFieldsProps) {
   const { control } = useFormContext<HeaderNavFormValues>()
   const target = useWatch({ control, name: `${name}.target` })
-  const { data: categories = [] } = useQuery(navCategoriesQueryOptions())
+  const { data: categories = [] } = useQuery(categoriesQueryOptions())
 
   return (
     <>

@@ -1,16 +1,12 @@
 import API_PATHS from "@/constants/apiPaths"
-import { HEADER_NAV_TAG } from "@/features/navigation/constants/cache-tags"
 import type { HeaderNav } from "@/features/navigation/types/navigation"
-import { getServerApiUrl } from "@/lib/env"
+import { fetchPublicApi } from "@/lib/public-api"
 
-/** Server only. Ném lỗi nếu không thành công để ISR giữ trang web cuối cùng tốt */
+/**
+ * getHeaderNav là một hàm để lấy menu header từ API
+ */
 export async function getHeaderNav(): Promise<HeaderNav> {
-  const res = await fetch(
-    `${getServerApiUrl()}${API_PATHS.navigation.header}`,
-    {
-      next: { revalidate: 60, tags: [HEADER_NAV_TAG] },
-    }
-  )
+  const res = await fetchPublicApi(API_PATHS.navigation.header)
   if (!res.ok) throw new Error(`Header navigation API returned ${res.status}`)
   return res.json()
 }

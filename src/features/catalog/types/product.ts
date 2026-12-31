@@ -33,6 +33,10 @@ export interface CategoryRecord {
   slug: string
   name: string
   description: string
+  imageUrl?: string
+  imageAlt?: string
+  /** Order on the home page; absent when the category is not shown there. */
+  homePosition?: number
 }
 
 export interface ProductCard {

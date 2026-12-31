@@ -23,7 +23,7 @@ import { DataTableSkeleton } from "./data-table-skeleton"
 export function DataTable<TData, TValue>({
   title,
   actions,
-  classNameTable,
+  classNameTable = "",
   columns,
   data,
   loading,
@@ -47,14 +47,16 @@ export function DataTable<TData, TValue>({
     <div
       className={`space-y-4 rounded-md border border-border bg-card p-6 ${classNameTable}`}
     >
-      <div className="flex items-center justify-between">
-        {title && (
-          <div>
-            <h2 className="text-lg font-bold">{title}</h2>
-          </div>
-        )}
-        {actions && actions}
-      </div>
+      {title || actions ? (
+        <div className="flex items-center justify-between">
+          {title && (
+            <div>
+              <h2 className="text-lg font-bold">{title}</h2>
+            </div>
+          )}
+          {actions}
+        </div>
+      ) : null}
       <div className={`rounded-md border`}>
         <Table>
           <TableHeader>

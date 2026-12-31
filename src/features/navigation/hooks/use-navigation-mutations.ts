@@ -3,8 +3,8 @@ import { toast } from "sonner"
 
 import { navigationKeys } from "@/features/navigation/queries/navigation-query"
 import { saveHeaderNav } from "@/features/navigation/services/navigation-admin-api"
-import { refreshHeaderNav } from "@/features/navigation/services/refresh-header-nav"
 import { getApiErrorMessage } from "@/lib/get-api-error-message"
+import { toastStorefrontSaved } from "@/lib/toast-storefront-saved"
 
 export function useSaveHeaderNav() {
   const queryClient = useQueryClient()
@@ -12,13 +12,7 @@ export function useSaveHeaderNav() {
     mutationFn: saveHeaderNav,
     onSuccess: async () => {
       void queryClient.invalidateQueries({ queryKey: navigationKeys.header() })
-      try {
-        await refreshHeaderNav()
-        toast.success("Đã lưu menu. Tải lại trang chủ để xem menu mới.")
-      } catch {
-        // The menu is saved; the 60s revalidation still picks it up.
-        toast.success("Đã lưu menu. Trang chủ cập nhật sau khoảng 1 phút.")
-      }
+      await toastStorefrontSaved("Đã lưu menu.")
     },
     onError: (error) => {
       toast.error(getApiErrorMessage(error, "Không lưu được menu"))

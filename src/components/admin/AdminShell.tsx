@@ -3,6 +3,7 @@
 import {
   ChevronsUpDown,
   ExternalLink,
+  FolderTree,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -41,6 +42,12 @@ const NAV_GROUPS = [
     label: "Chung",
     items: [
       { href: urlPaths.admin, label: "Tổng quan", icon: LayoutDashboard },
+    ],
+  },
+  {
+    label: "Sản phẩm",
+    items: [
+      { href: urlPaths.adminCategories, label: "Danh mục", icon: FolderTree },
     ],
   },
   {

@@ -80,10 +80,12 @@ export function LuxuryNavigation({
   return (
     <header
       className={cn(
-        "z-50 w-full transition-colors duration-300",
+        "top-0 z-50 w-full transition-colors duration-300",
+        // Position must not depend on scroll, or the page jumps by the header height.
+        isHome ? "fixed" : "sticky",
         lightHeader
-          ? "sticky top-0 bg-background text-foreground shadow-sm"
-          : "absolute top-0 right-0 left-0 bg-transparent text-white"
+          ? "bg-background text-foreground shadow-sm"
+          : "bg-transparent text-white"
       )}
     >
       <StoreUtilityBar utility={nav.utility} tone="dark" />
@@ -212,7 +214,7 @@ export function LuxuryNavigation({
       {mobileOpen ? (
         <nav
           id="mobile-nav-drawer"
-          className="border-t border-border bg-background px-4 py-6 text-foreground lg:hidden"
+          className="max-h-[70dvh] overflow-y-auto border-t border-border bg-background px-4 py-6 text-foreground lg:hidden"
           aria-label="Menu di động"
         >
           <ul className="space-y-4">

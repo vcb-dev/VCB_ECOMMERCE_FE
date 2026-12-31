@@ -11,6 +11,7 @@ export const urlPaths = {
   returns: "/chinh-sach/doi-tra",
   login: "/login",
   admin: "/admin",
+  adminCategories: "/admin/categories",
   adminMenu: "/admin/menu",
   previewMenu: "/preview/menu",
 } as const

@@ -1,7 +1,8 @@
-import { HeroCampaign } from "@/features/navigation/components/HeroCampaign"
-import { DISPLAY_FONT_CLASS } from "@/features/navigation/constants/display-font"
 import { siteConfig } from "@/constants/site"
 import { urlPaths } from "@/constants/urlPaths"
+import { HomeCategories } from "@/features/catalog/components/HomeCategories"
+import { HeroCampaign } from "@/features/navigation/components/HeroCampaign"
+import { DISPLAY_FONT_CLASS } from "@/features/navigation/constants/display-font"
 import {
   JsonLd,
   buildPageMetadata,
@@ -21,9 +22,10 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={[organizationJsonLd(), webSiteJsonLd()]} />
-      <div className="relative min-h-[100svh] bg-black">
+      <div className="relative isolate min-h-[100svh] bg-black">
         <HeroCampaign displayFontClass={DISPLAY_FONT_CLASS} />
       </div>
+      <HomeCategories />
     </>
   )
 }
