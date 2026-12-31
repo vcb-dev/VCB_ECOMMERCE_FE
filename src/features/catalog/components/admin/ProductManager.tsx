@@ -8,7 +8,10 @@ import { useState } from "react"
 import { toast } from "sonner"
 
 import { DataTable } from "@/components/data-table/data-table"
+import { SelectField } from "@/components/FieldCustom/SelectField"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { ConfirmDialog } from "@/components/UiCustom/DialogConfirm"
 import { ImageLightbox } from "@/components/UiCustom/ImageLightbox"
 import { PageHeader } from "@/components/UiCustom/PageHeader"
@@ -16,6 +19,7 @@ import { urlPaths } from "@/constants/urlPaths"
 import { ProductFormDialog } from "@/features/catalog/components/admin/ProductFormDialog"
 import { AVAILABILITY_LABELS } from "@/features/catalog/constants/availability"
 import { useDeleteProduct } from "@/features/catalog/hooks/use-product-mutations"
+import { categoriesQueryOptions } from "@/features/catalog/queries/category-query"
 import { productsQueryOptions } from "@/features/catalog/queries/product-query"
 import { fetchProduct } from "@/features/catalog/services/product-admin-api"
 import type {
@@ -24,15 +28,24 @@ import type {
 } from "@/features/catalog/types/product"
 import { formatPrice } from "@/lib/format-price"
 import { getApiErrorMessage } from "@/lib/get-api-error-message"
+import { slugify } from "@/lib/slugify"
 import { useAuthStore } from "@/stores/auth-store"
+
+const AVAILABILITY_OPTIONS = Object.entries(AVAILABILITY_LABELS).map(
+  ([value, label]) => ({ value, label })
+)
 
 // Component quản lý sản phẩm
 export function ProductManager() {
   const { data, error, isPending, refetch } = useQuery(productsQueryOptions())
+  const { data: categories = [] } = useQuery(categoriesQueryOptions())
   const remove = useDeleteProduct()
   const canWrite = useAuthStore((state) =>
     Boolean(state.user?.permissions.includes("catalog:write"))
   )
+  const [search, setSearch] = useState("")
+  const [categorySlug, setCategorySlug] = useState("")
+  const [availability, setAvailability] = useState("")
   const [editing, setEditing] = useState<ProductDetail | "new" | null>(null)
   const [deleting, setDeleting] = useState<ProductCard | null>(null)
   // Not a cached query: the form must never start from an old copy.
@@ -43,6 +56,15 @@ export function ProductManager() {
       toast.error(getApiErrorMessage(err, "Không mở được sản phẩm"))
     },
   })
+
+  // Slugs ignore case and Vietnamese accents, so "nhan" finds "Nhẫn".
+  const term = slugify(search)
+  const products = (data ?? []).filter(
+    (item) =>
+      (!categorySlug || item.categorySlug === categorySlug) &&
+      (!availability || item.availability === availability) &&
+      (slugify(item.name).includes(term) || slugify(item.sku).includes(term))
+  )
 
   const columns: ColumnDef<ProductCard>[] = [
     {
@@ -152,7 +174,49 @@ export function ProductManager() {
           </Button>
         </div>
       ) : (
-        <DataTable columns={columns} data={data ?? []} loading={isPending} />
+        <>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="space-y-2">
+              <Label htmlFor="product-search">Tìm kiếm</Label>
+              <Input
+                id="product-search"
+                type="search"
+                placeholder="Tên hoặc mã SKU"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="product-category">Danh mục</Label>
+              <SelectField
+                id="product-category"
+                value={categorySlug}
+                onChange={setCategorySlug}
+                emptyLabel="Tất cả danh mục"
+                options={categories.map((category) => ({
+                  value: category.slug,
+                  label: category.name,
+                }))}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="product-availability">Tình trạng</Label>
+              <SelectField
+                id="product-availability"
+                value={availability}
+                onChange={setAvailability}
+                emptyLabel="Tất cả tình trạng"
+                options={AVAILABILITY_OPTIONS}
+              />
+            </div>
+          </div>
+          {data ? (
+            <p className="text-sm text-muted-foreground" role="status">
+              Hiện {products.length}/{data.length} sản phẩm
+            </p>
+          ) : null}
+          <DataTable columns={columns} data={products} loading={isPending} />
+        </>
       )}
 
       {editing ? (
