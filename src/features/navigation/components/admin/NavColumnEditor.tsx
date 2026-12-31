@@ -3,9 +3,9 @@ import { useFieldArray, useFormContext } from "react-hook-form"
 
 import { FormInput } from "@/components/FieldCustom/FormInput"
 import { Button } from "@/components/ui/button"
+import { RowActions } from "@/components/UiCustom/RowActions"
 import { NavLeafList } from "@/features/navigation/components/admin/NavLinkFields"
 import { NavPromoFields } from "@/features/navigation/components/admin/NavPromoFields"
-import { RowActions } from "@/features/navigation/components/admin/RowActions"
 import {
   emptyGroup,
   NAV_LIMITS,
@@ -20,7 +20,7 @@ export const COLUMN_KIND_LABELS: Record<NavColumn["kind"], string> = {
   links: "Danh sách link",
   promos: "Quảng cáo",
 }
-
+/** Danh sách nhóm link */
 function NavGroupList({ name }: { name: `${ColumnPath}.groups` }) {
   const { control } = useFormContext<HeaderNavFormValues>()
   const { fields, append, move, remove } = useFieldArray({ control, name })
@@ -87,6 +87,7 @@ interface NavColumnEditorProps {
   kind: NavColumn["kind"]
 }
 
+/** Component chỉnh sửa cột */
 export function NavColumnEditor({ name, kind }: NavColumnEditorProps) {
   const { control } = useFormContext<HeaderNavFormValues>()
 

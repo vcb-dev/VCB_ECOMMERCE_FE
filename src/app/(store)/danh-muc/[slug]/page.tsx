@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { Breadcrumbs } from "@/components/storefront/Breadcrumbs"
 import { urlPaths } from "@/constants/urlPaths"
-import { ProductCard } from "@/features/catalog/components/ProductCard"
+import { ProductGrid } from "@/features/catalog/components/ProductGrid"
 import {
   getCategoryBySlug,
   listCategorySlugs,
@@ -40,7 +40,7 @@ export async function generateMetadata({
     image: category.imageUrl,
   })
 }
-
+// Phần sản phẩm theo danh mục
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params
   const category = await getCategoryBySlug(slug)
@@ -73,13 +73,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         {category.description}
       </p>
       {products.length > 0 ? (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <li key={product.slug} className="grid">
-              <ProductCard product={product} />
-            </li>
-          ))}
-        </ul>
+        <ProductGrid products={products} />
       ) : (
         <p className="mt-8">Danh mục này chưa có sản phẩm.</p>
       )}

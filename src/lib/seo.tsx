@@ -129,11 +129,6 @@ export function webSiteJsonLd(): Record<string, unknown> {
     name: siteConfig.name,
     url: absoluteUrl("/"),
     inLanguage: siteConfig.language,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${absoluteUrl("/san-pham")}?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   }
 }
 
@@ -161,6 +156,7 @@ interface ProductJsonLdInput {
   path: string
   sku: string
   brand: string
+  images: string[]
   price: number
   currency: string
   availability: "InStock" | "OutOfStock" | "PreOrder"
@@ -183,6 +179,7 @@ export function productJsonLd(
     "@type": "Product",
     name: input.name,
     description: input.description,
+    ...(input.images.length > 0 ? { image: input.images } : {}),
     sku: input.sku,
     brand: { "@type": "Brand", name: input.brand },
     url: absoluteUrl(input.path),

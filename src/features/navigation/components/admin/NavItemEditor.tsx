@@ -4,6 +4,7 @@ import { useFieldArray, useFormContext, useWatch } from "react-hook-form"
 
 import { FormInput } from "@/components/FieldCustom/FormInput"
 import { Button } from "@/components/ui/button"
+import { RowActions } from "@/components/UiCustom/RowActions"
 import {
   COLUMN_KIND_LABELS,
   NavColumnEditor,
@@ -12,7 +13,6 @@ import {
   NavTargetFields,
   NavTextLinkList,
 } from "@/features/navigation/components/admin/NavLinkFields"
-import { RowActions } from "@/features/navigation/components/admin/RowActions"
 import {
   emptyColumn,
   NAV_LIMITS,
@@ -25,6 +25,7 @@ import type {
 
 const COLUMN_KINDS = Object.keys(COLUMN_KIND_LABELS) as NavColumn["kind"][]
 
+/** Component chỉnh sửa panel */
 function NavPanelFields({ index }: { index: number }) {
   const { control } = useFormContext<HeaderNavFormValues>()
   const name = `items.${index}.panel.columns` as const
@@ -76,6 +77,7 @@ function NavPanelFields({ index }: { index: number }) {
   )
 }
 
+/** Component chỉnh sửa mục */
 interface NavItemEditorProps {
   index: number
   count: number
@@ -84,6 +86,7 @@ interface NavItemEditorProps {
   onRemove: (index: number) => void
 }
 
+/** Component chỉnh sửa mục */
 export function NavItemEditor({
   index,
   count,

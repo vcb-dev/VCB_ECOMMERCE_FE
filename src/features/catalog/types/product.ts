@@ -10,23 +10,9 @@ export interface ProductFaq {
   answer: string
 }
 
-export interface ProductRecord {
-  id: string
-  slug: string
-  name: string
-  shortDescription: string
-  description: string
-  price: number
-  compareAtPrice?: number
-  currency: "VND"
-  sku: string
-  brand: string
-  availability: ProductAvailability
-  categorySlug: string
-  specs: ProductSpec[]
-  benefits: string[]
-  usage: string[]
-  faqs: ProductFaq[]
+export interface ProductImage {
+  url: string
+  alt: string
 }
 
 export interface CategoryRecord {
@@ -49,15 +35,24 @@ export interface ProductCard {
   categorySlug: string
   categoryName: string
   availability: ProductAvailability
+  sku: string
+  /** Main image; absent on products saved before images existed. */
+  image?: ProductImage
 }
 
-export interface ProductDetail extends ProductCard {
-  sku: string
+export interface ProductDetail extends Omit<ProductCard, "image"> {
   brand: string
   description: string
+  images: ProductImage[]
   specs: ProductSpec[]
   benefits: string[]
   usage: string[]
   faqs: ProductFaq[]
   breadcrumbs: { name: string; path: string }[]
 }
+
+/** What staff can write; the API derives the rest. */
+export type ProductInput = Omit<
+  ProductDetail,
+  "categoryName" | "currency" | "breadcrumbs"
+>

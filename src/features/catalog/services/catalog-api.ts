@@ -1,9 +1,4 @@
 import API_PATHS from "@/constants/apiPaths"
-import { MOCK_PRODUCTS } from "@/features/catalog/data/mock-catalog"
-import {
-  mapProductToCard,
-  mapProductToDetail,
-} from "@/features/catalog/mappers/map-product"
 import type {
   CategoryRecord,
   ProductCard,
@@ -17,7 +12,7 @@ export async function listCategories(): Promise<CategoryRecord[]> {
   return res.json()
 }
 
-/** Categories staff placed on the home page, in their chosen order. */
+/** Lấy danh sách danh mục được đặt trên trang chủ, theo thứ tự được chọn. */
 export async function listHomeCategories(): Promise<
   (CategoryRecord & { imageUrl: string })[]
 > {
@@ -30,6 +25,7 @@ export async function listHomeCategories(): Promise<
     .sort((a, b) => a.order - b.order)
 }
 
+/** Lấy danh mục theo slug */
 export async function getCategoryBySlug(
   slug: string
 ): Promise<CategoryRecord | null> {
@@ -42,9 +38,12 @@ export async function getCategoryBySlug(
 }
 
 export async function listProducts(): Promise<ProductCard[]> {
-  return MOCK_PRODUCTS.map(mapProductToCard)
+  const res = await fetchPublicApi(API_PATHS.catalog.products)
+  if (!res.ok) throw new Error(`Products API returned ${res.status}`)
+  return res.json()
 }
 
+/** Lấy danh sách sản phẩm theo danh mục */
 export async function listProductsByCategory(
   categorySlug: string
 ): Promise<ProductCard[]> {
@@ -54,18 +53,24 @@ export async function listProductsByCategory(
   if (!res.ok) throw new Error(`Category products API returned ${res.status}`)
   return res.json()
 }
-
+/** Lấy sản phẩm theo slug */
 export async function getProductBySlug(
   slug: string
 ): Promise<ProductDetail | null> {
-  const record = MOCK_PRODUCTS.find((item) => item.slug === slug)
-  return record ? mapProductToDetail(record) : null
+  const res = await fetchPublicApi(
+    API_PATHS.catalog.product(encodeURIComponent(slug))
+  )
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`Product API returned ${res.status}`)
+  return res.json()
 }
 
+/** Lấy danh sách slug của sản phẩm */
 export async function listProductSlugs(): Promise<string[]> {
-  return MOCK_PRODUCTS.map((item) => item.slug)
+  return (await listProducts()).map((item) => item.slug)
 }
 
+/** Lấy danh sách slug của danh mục */
 export async function listCategorySlugs(): Promise<string[]> {
   return (await listCategories()).map((item) => item.slug)
 }

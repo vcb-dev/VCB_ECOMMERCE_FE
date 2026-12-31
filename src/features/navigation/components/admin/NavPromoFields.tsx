@@ -4,7 +4,7 @@ import { useFieldArray, useFormContext } from "react-hook-form"
 import { FormImage } from "@/components/FieldCustom/FormImage"
 import { FormInput } from "@/components/FieldCustom/FormInput"
 import { Button } from "@/components/ui/button"
-import { RowActions } from "@/features/navigation/components/admin/RowActions"
+import { RowActions } from "@/components/UiCustom/RowActions"
 import {
   emptyPromo,
   NAV_LIMITS,

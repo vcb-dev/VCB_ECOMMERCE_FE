@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { uploadMedia } from "@/features/media/services/media-api"
+import type { MediaFolder } from "@/features/media/types/media"
 import { getApiErrorMessage } from "@/lib/get-api-error-message"
 import { mediaPublicUrl } from "@/lib/media"
 import { cn } from "@/lib/utils"
@@ -23,6 +24,7 @@ interface FormImageProps<T extends FieldValues> {
   name: FieldPath<T>
   label: string
   className?: string
+  folder?: MediaFolder
   /**
    * previewClassName là className cho ảnh preview
    */
@@ -37,6 +39,7 @@ export function FormImage<T extends FieldValues>({
   name,
   label,
   className,
+  folder,
   previewClassName,
 }: FormImageProps<T>) {
   const [uploading, setUploading] = useState(false)
@@ -44,7 +47,7 @@ export function FormImage<T extends FieldValues>({
   async function upload(file: File, onChange: (url: string) => void) {
     setUploading(true)
     try {
-      const media = await uploadMedia(file)
+      const media = await uploadMedia(file, folder)
       const url = mediaPublicUrl(media.key, media.publicUrl)
       if (!url) throw new Error("Chưa cấu hình địa chỉ công khai cho ảnh")
       onChange(url)

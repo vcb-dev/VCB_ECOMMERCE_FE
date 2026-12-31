@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Package,
   PanelLeftClose,
   PanelLeftOpen,
   PanelTop,
@@ -47,6 +48,7 @@ const NAV_GROUPS = [
   {
     label: "Sản phẩm",
     items: [
+      { href: urlPaths.adminProducts, label: "Tất cả sản phẩm", icon: Package },
       { href: urlPaths.adminCategories, label: "Danh mục", icon: FolderTree },
     ],
   },

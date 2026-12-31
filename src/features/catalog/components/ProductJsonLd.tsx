@@ -20,6 +20,7 @@ export function ProductJsonLd({ product }: ProductJsonLdProps) {
       path,
       sku: product.sku,
       brand: product.brand,
+      images: product.images.map((image) => image.url),
       price: product.price,
       currency: product.currency,
       availability: product.availability,

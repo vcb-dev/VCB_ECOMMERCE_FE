@@ -12,6 +12,7 @@ export const urlPaths = {
   login: "/login",
   admin: "/admin",
   adminCategories: "/admin/categories",
+  adminProducts: "/admin/products",
   adminMenu: "/admin/menu",
   previewMenu: "/preview/menu",
 } as const

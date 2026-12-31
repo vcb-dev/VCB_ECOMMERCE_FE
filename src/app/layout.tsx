@@ -34,8 +34,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang={siteConfig.language} className={roboto.variable} suppressHydrationWarning>
-      <body className="min-h-screen font-sans antialiased">
+    <html
+      lang={siteConfig.language}
+      className={roboto.variable}
+      suppressHydrationWarning
+    >
+      <body
+        className={`${roboto.className} min-h-screen font-sans antialiased`}
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

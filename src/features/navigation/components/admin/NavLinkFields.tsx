@@ -6,7 +6,7 @@ import { FormInput } from "@/components/FieldCustom/FormInput"
 import { FormSelect } from "@/components/FieldCustom/FormSelect"
 import { Button } from "@/components/ui/button"
 import { categoriesQueryOptions } from "@/features/catalog/queries/category-query"
-import { RowActions } from "@/features/navigation/components/admin/RowActions"
+import { RowActions } from "@/components/UiCustom/RowActions"
 import {
   emptyLeaf,
   emptyTextLink,
